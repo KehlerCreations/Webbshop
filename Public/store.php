@@ -13,11 +13,12 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/store.css">
 </head>
 <body>
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
 
-    <ul>
+    <ul class="game-list">
         <?php
         $result = $conn->query("SELECT name, description, price FROM games");
         while($row = $result->fetch_assoc()) {
@@ -29,7 +30,7 @@ session_start();
                 <div class='image'></div>
                 <h3>$name</h3>
                 <p>$description</p>
-                <p>$price</p>
+                <p>$$price</p>
             </li>";
         }
         ?>

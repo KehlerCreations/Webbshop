@@ -18,7 +18,9 @@ body {
 form {
     display: grid;
     gap: 5px;
-    width: 800px;
+    &.loginform {
+        width: 800px;
+    }
     justify-self: center;
     justify-items: center;
     

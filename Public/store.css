@@ -1,0 +1,13 @@
+.game-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    & > li {
+        display: grid;
+        width: 200px;
+        height: 200px;
+        
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.186);
+    }
+}

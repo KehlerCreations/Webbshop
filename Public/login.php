@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
 
-    <form method="POST">
+    <form method="POST" class="login-form">
         <input type="email" placeholder="email" name="email">
         <input type="password" placeholder="password" name="password">
         
