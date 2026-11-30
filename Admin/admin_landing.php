@@ -38,7 +38,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         </ul>
         <form method = "POST">
             <input type="text" placeholder="Name" name="name">
-            <textarea placeholder="Description" name="description"></textarea>
+            <input placeholder="Description" name="description">
             <button type="submit">CREATE GAME</button>
         </form>
     </div>
