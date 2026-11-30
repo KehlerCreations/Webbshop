@@ -3,6 +3,10 @@
     grid-template-columns: 1fr 1fr;
 }
 
+ul {
+    display: flex;
+}
+
 form {
     height: 600px;
 }
