@@ -43,7 +43,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
             <form method = "POST">
                 <input type="text" placeholder="Name" name="name">
                 <input type="text" placeholder="Description" name="description">
-                <input type="number" name="price">
+                <input type="number" placeholder="0.99" name="price">
                 <button type="submit">CREATE GAME</button>
             </form>
         </div>
