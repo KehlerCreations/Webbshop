@@ -7,7 +7,8 @@ session_start();
 if($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST["name"];
     $desc = $_POST["description"];
-    $conn->query("INSERT INTO games (name, description) VALUES ('$name', ''$desc)");
+    $price = $_POST["price"];
+    $conn->query("INSERT INTO games (name, description, price) VALUES ('$name', '$desc', '$price')");
 }
 
 ?>
@@ -43,7 +44,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
             <form method = "POST">
                 <input type="text" placeholder="Name" name="name">
                 <input type="text" placeholder="Description" name="description">
-                <input type="number" placeholder="0.99" name="price">
+                <input type="number" placeholder="Price" name="price">
                 <button type="submit">CREATE GAME</button>
             </form>
         </div>
