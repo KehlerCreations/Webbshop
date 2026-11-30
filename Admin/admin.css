@@ -3,7 +3,7 @@
     grid-template-columns: 1fr 1fr;
 }
 
-ul {
+ul li {
     display: flex;
 }
 
