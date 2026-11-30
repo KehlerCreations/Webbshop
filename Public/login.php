@@ -14,15 +14,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
     $password = $_POST["password"];
 
-    $query = "SELECT id FROM users WHERE email='$email' AND password = '$password'";
+    $query = "SELECT id, admin FROM users WHERE email='$email' AND password = '$password'";
     $result = $conn->query($query);
 
     if($result->num_rows === 1) {
         $_SESSION["logged_in"] = true;
 
         $data = $result->fetch_assoc();
-        echo implode(", ", $data);
-        //if(isset($data["admin"]) && $data["admin"] == 1) $_SESSION["is_admin"] = true;
+        if(isset($data["admin"]) && $data["admin"] == 1) $_SESSION["is_admin"] = true;
     }
 }
 
