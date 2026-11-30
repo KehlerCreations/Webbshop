@@ -4,6 +4,13 @@ $conn = mysqli_connect("127.0.0.1", "elliot", "skola1234*", "game_store");
 
 session_start();
 
+if($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST["name"];
+    $desc = $_POST["description"];
+    $sql = "INSERT INTO games (name, description) VALUES ('$name', '$desc')";
+    $conn->query($sql);
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -31,8 +38,8 @@ session_start();
             ?>
         </ul>
         <form method = "POST">
-            <input type="text" placeholder="Name">
-            <textarea placeholder="Description"></textarea>
+            <input type="text" placeholder="Name" name="name">
+            <textarea placeholder="Description" name="description"></textarea>
             <button type="submit">CREATE GAME</button>
         </form>
     </div>
