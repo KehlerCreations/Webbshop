@@ -25,7 +25,7 @@ session_start();
             $desc = $row["description"];
             echo
             "<li>
-            <div class='image'></div>
+                <div class='image'></div>
                 <h3>$name</h3>
                 <p>$description</p>
             </li>";

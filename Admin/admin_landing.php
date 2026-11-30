@@ -7,8 +7,7 @@ session_start();
 if($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST["name"];
     $desc = $_POST["description"];
-    $sql = "INSERT INTO games (name, description) VALUES ('$name', '$desc')";
-    $conn->query($sql);
+    $conn->query("INSERT INTO games (name, description) VALUES ('$name', ''$desc)");
 }
 
 ?>
@@ -32,13 +31,18 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
             while($row = $result->fetch_assoc()) {
                 $id = $row["id"];
                 $name = $row["name"];
-                echo "<li>$id. $name</li>";
+                echo
+                "<li>
+                    <p>$id. $name</p>
+                    <button class='remove-game' index='$id'>X</button>
+                </li>";
             }
             ?>
         </ul>
         <form method = "POST">
             <input type="text" placeholder="Name" name="name">
-            <input placeholder="Description" name="description">
+            <input type="text" placeholder="Description" name="description">
+            <input type="number" name="price">
             <button type="submit">CREATE GAME</button>
         </form>
     </div>
