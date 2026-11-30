@@ -26,25 +26,28 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
 
     <div class="split-view">
-        <ul>
-            <?php
-            $result = $conn->query("SELECT * FROM games");
-            while($row = $result->fetch_assoc()) {
-                $id = $row["id"];
-                $name = $row["name"];
-                echo
-                "<li>
-                    <p>$id. $name</p>
-                    <button class='remove-game' index='$id'>X</button>
-                </li>";
-            }
-            ?>
-        </ul>
+        <div>
+            <ul>
+                <?php
+                $result = $conn->query("SELECT * FROM games");
+                while($row = $result->fetch_assoc()) {
+                    $id = $row["id"];
+                    $name = $row["name"];
+                    echo
+                    "<li>
+                        <p>$id. $name</p>
+                        <button class='remove-game' index='$id'>X</button>
+                    </li>";
+                }
+                ?>
+            </ul>
+        </div>
+        
         <div>
             <form method = "POST">
                 <input type="text" placeholder="Name" name="name">
                 <input type="text" placeholder="Description" name="description">
-                <input type="number" placeholder="Price" name="price">
+                <input type="number" placeholder="Price" name="price" value="0.99">
                 <button type="submit">CREATE GAME</button>
             </form>
         </div>
