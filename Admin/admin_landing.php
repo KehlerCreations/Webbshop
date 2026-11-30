@@ -29,8 +29,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         <ul>
             <?php
             $result = $conn->query("SELECT * FROM games");
-            while($result->num_rows > 0) {
-                $row = $result->fetch_assoc();
+            while($row = $result->fetch_assoc()) {
                 $id = $row["id"];
                 $name = $row["name"];
                 echo "<li>$id. $name</li>";
