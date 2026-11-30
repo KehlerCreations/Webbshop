@@ -19,15 +19,17 @@ session_start();
 
     <ul>
         <?php
-        $result = $conn->query("SELECT name, description FROM games");
+        $result = $conn->query("SELECT name, description, price FROM games");
         while($row = $result->fetch_assoc()) {
             $name = $row["name"];
             $desc = $row["description"];
+            $price = $row["price"];
             echo
             "<li>
                 <div class='image'></div>
                 <h3>$name</h3>
                 <p>$description</p>
+                <p>$price</p>
             </li>";
         }
         ?>
