@@ -2,7 +2,7 @@
     <nav>
         <ul>
             <li><a href="/index.php">Home</a></li>
-            <li>Game Store</li>
+            <li><a href="/Public/store.php">Game Store</a></li>
             
             <?php
                 if(isset($_SESSION["logged_in"]) && $_SESSION["logged_in"]) {
