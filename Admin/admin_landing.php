@@ -39,12 +39,15 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
             }
             ?>
         </ul>
-        <form method = "POST">
-            <input type="text" placeholder="Name" name="name">
-            <input type="text" placeholder="Description" name="description">
-            <input type="number" name="price">
-            <button type="submit">CREATE GAME</button>
-        </form>
+        <div>
+            <form method = "POST">
+                <input type="text" placeholder="Name" name="name">
+                <input type="text" placeholder="Description" name="description">
+                <input type="number" name="price">
+                <button type="submit">CREATE GAME</button>
+            </form>
+        </div>
+        
     </div>
     
 </body>
