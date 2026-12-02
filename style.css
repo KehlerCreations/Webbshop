@@ -15,12 +15,10 @@ body {
     background-color: hsl(220, 5%, 22%);
 }
 
-form {
+.loginform {
     display: grid;
     gap: 5px;
-    &.loginform {
-        width: 800px;
-    }
+    width: 800px;
     justify-self: center;
     justify-items: center;
     
