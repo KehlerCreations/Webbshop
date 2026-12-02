@@ -4,7 +4,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, var(--game-width));
     gap: 0px;
-    justify-items: left;
+    justify-content: center;
 
     & > li {
         width: var(--game-width);
@@ -13,7 +13,6 @@
         & > div {
             display: grid;
             background-color: rgba(0, 0, 0, 0.186);
-            margin: 10px;
             padding: 10px;
         }
     }
