@@ -3,7 +3,7 @@
     --game-width: 200px;
     display: grid;
     grid-template-columns: repeat(auto-fill, var(--game-width));
-    gap: 10px;
+    gap: 20px;
     justify-items: left;
 
     & > li {
