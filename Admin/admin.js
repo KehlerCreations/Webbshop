@@ -1,4 +1,4 @@
-/*let removeButtons = document.querySelectorAll(".remove-game");
+let removeButtons = document.querySelectorAll(".remove-game");
 for(let i=0; i<removeButtons.length; i++) {
     let button = removeButtons[i];
     
@@ -15,4 +15,3 @@ for(let i=0; i<removeButtons.length; i++) {
         }).catch(error => console.error(error));
     });
 }
-    */
