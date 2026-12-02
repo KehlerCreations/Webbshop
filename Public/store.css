@@ -2,7 +2,7 @@
 .game-list {
     --game-width: 200px;
     display: grid;
-    grid-template-columns: repeat(auto, var(--game-width));
+    grid-template-columns: repeat(auto-fill, var(--game-width));
     gap: 10px;
     justify-items: left;
 
