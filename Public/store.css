@@ -1,13 +1,15 @@
+
 .game-list {
+    --game-width: 200px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto, var(--game-width));
     gap: 10px;
     justify-items: left;
 
     & > li {
         display: grid;
-        width: 200px;
-        height: 200px;
+        width: var(--game-width);
+        aspect-ratio: 1;
         
         padding: 10px;
         background-color: rgba(0, 0, 0, 0.186);
