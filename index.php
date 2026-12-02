@@ -16,7 +16,7 @@ session_start();
 </head>
 <body>
     <?php include "header.php";
-    echo "Welcome " + $_SESSION["username"];
+    echo "Welcome ".$_SESSION["username"];
     
     ?>
 </body>
