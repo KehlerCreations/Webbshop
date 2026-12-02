@@ -20,19 +20,20 @@ session_start();
 
     <ul class="game-list">
         <?php
-        $result = $conn->query("SELECT name, description, price FROM games");
+        $result = $conn->query("SELECT * FROM games");
         while($row = $result->fetch_assoc()) {
+            $gameId = $row["id"];
             $name = $row["name"];
             $desc = $row["description"];
             $price = $row["price"];
             echo
             "<li>
-                <div>
+                <a href='/Public/game_page.php?game_id=$gameId'>
                     <div class='image'></div>
                     <h3>$name</h3>
                     <p>$description</p>
                     <p>$$price</p>
-                </div>
+                </a>
             </li>";
         }
         ?>

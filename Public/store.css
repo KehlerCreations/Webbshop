@@ -9,13 +9,13 @@
 
     & > li {
         width: var(--game-width);
-        aspect-ratio: 1;
+        aspect-ratio: 1.4;
 
-        & > div {
+        & > a {
             display: grid;
             background-color: rgba(0, 0, 0, 0.186);
             padding: 10px;
-            
+
             height: 100%;
         }
     }
