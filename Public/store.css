@@ -5,6 +5,7 @@
     grid-template-columns: repeat(auto-fill, var(--game-width));
     gap: 10px;
     justify-content: center;
+    list-style: none;
 
     & > li {
         width: var(--game-width);
