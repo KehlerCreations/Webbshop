@@ -44,7 +44,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                     echo
                     "<li>
                         <p>$id. $name</p>
-                        <button class='remove-game' index='$id'>X</button>
+                        <form action='remove_game.php' method='POST'>
+                            <input value='$id'>
+                            <button type='submit' class='remove-game' index='$id'>X</button>
+                        </form>
                     </li>";
                 }
                 ?>

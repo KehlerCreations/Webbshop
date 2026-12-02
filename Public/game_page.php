@@ -37,7 +37,9 @@ if($_SERVER["REQUEST_METHOD"] == "GET") {
             <img src="" alt="">
 
             <div id="purchase-box">
-                <button>PURCHASE</button>
+                <form method="POST">
+                    <button type="submit">PURCHASE</button>
+                </form>
                 <p><?php echo $gamePrice?></p>
             </div>
         </main>

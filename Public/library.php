@@ -1,3 +1,11 @@
+<?php
+
+$conn = mysqli_connect("127.0.0.1", "elliot", "skola1234*", "game_store");
+
+session_start();
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
