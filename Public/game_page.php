@@ -8,15 +8,18 @@ $gameDesc = "";
 $gamePrice = "";
 $gameIsOwned = false;
 
-//if($_SERVER["REQUEST_METHOD"] == "GET") {
-    $gameId = $_GET["game_id"];
-    $sql = "SELECT name, description, price FROM games WHERE id='$gameId'";
-    $result = $conn->query($sql);
+$gameId = $_GET["game_id"];
+$sql = "SELECT name, description, price FROM games WHERE id='$gameId'";
+$result = $conn->query($sql);
+if($result->num_rows > 0) {
     $data = $result->fetch_assoc();
     $gameName = $data["name"];
     $gameDesc = $data["description"];
     $gamePrice = $data["price"];
-//}
+} else {
+    $gameName = "Game not found";
+}
+
 
 ?>
 
