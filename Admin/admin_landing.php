@@ -8,6 +8,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST["name"];
     $desc = $_POST["description"];
     $price = $_POST["price"];
+
+    if($name === "") exit;
     $conn->query("INSERT INTO games (name, description, price) VALUES ('$name', '$desc', '$price')");
 }
 
@@ -21,6 +23,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Document</title>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/Admin/admin.css">
+    <script src="admin.js" defer></script>
 </head>
 <body>
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
