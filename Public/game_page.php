@@ -7,6 +7,7 @@ $gameName = "";
 $gameDesc = "";
 $gamePrice = "";
 $gameIsOwned = false;
+$gameExists = false;
 
 $gameId = $_GET["game_id"];
 $sql = "SELECT name, description, price FROM games WHERE id='$gameId'";
@@ -16,8 +17,8 @@ if($result->num_rows > 0) {
     $gameName = $data["name"];
     $gameDesc = $data["description"];
     $gamePrice = $data["price"];
-} else {
-    $gameName = "Game not found";
+    
+    $gameExists = true;
 }
 
 
@@ -35,20 +36,24 @@ if($result->num_rows > 0) {
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
 
     <section>
-        <main>
-            <h1><?php echo $gameName?></h1>
-            <img src="" alt="">
+        <?php if($gameExists): ?>
+            <main>
+                <h1><?php echo $gameName?></h1>
+                <img src="" alt="">
 
-            <div id="purchase-box">
-                <form method="POST">
-                    <button type="submit">PURCHASE</button>
-                </form>
-                <p><?php echo $gamePrice?></p>
-            </div>
-        </main>
-        <aside>
-            <p><?php echo $gameDesc?></p>
-        </aside>
+                <div id="purchase-box">
+                    <form method="POST">
+                        <button type="submit">PURCHASE</button>
+                    </form>
+                    <p><?php echo $gamePrice?></p>
+                </div>
+            </main>
+            <aside>
+                <p><?php echo $gameDesc?></p>
+            </aside>
+        <?php else: ?>
+            <p>Game not found</p>
+        <?php endif; ?>
     </section>
 </body>
 </html>
