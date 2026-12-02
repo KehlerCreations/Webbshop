@@ -2,7 +2,7 @@ let removeButtons = document.querySelectorAll(".remove-game");
 for(let i=0; i<removeButtons.length; i++) {
     let button = removeButtons[i];
     
-    let gameId = button.index;
+    let id = button.getAttribute("index");
     button.addEventListener("click", function() {
         fetch("remove_game.php", {
             method: "POST",
@@ -10,7 +10,7 @@ for(let i=0; i<removeButtons.length; i++) {
                 "Content-Type":"application/json"
             },
             body: JSON.stringify({
-                game_id: gameId
+                id: id
             })
         }).catch(error => console.error(error));
     });
