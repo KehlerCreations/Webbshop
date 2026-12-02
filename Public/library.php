@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
 </body>
 </html>

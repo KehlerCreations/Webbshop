@@ -16,7 +16,9 @@ session_start();
 </head>
 <body>
     <?php include "header.php";
-    echo "Welcome ".$_SESSION["username"];
+    if(isset($_SESSION["logged_in"]) && $_SESSION["logged_in"]) {
+        echo "Welcome ".$_SESSION["username"];
+    }
     
     ?>
 </body>
