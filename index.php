@@ -15,6 +15,9 @@ session_start();
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <?php include "header.php"; ?>
+    <?php include "header.php";
+    echo "Welcome ".$_SESSION["username"];
+    
+    ?>
 </body>
 </html>
