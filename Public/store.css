@@ -6,7 +6,7 @@
     gap: 0px;
     justify-items: left;
 
-    & > li {
+    & > li>div {
         display: grid;
         width: var(--game-width);
         aspect-ratio: 1;

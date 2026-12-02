@@ -27,10 +27,12 @@ session_start();
             $price = $row["price"];
             echo
             "<li>
-                <div class='image'></div>
-                <h3>$name</h3>
-                <p>$description</p>
-                <p>$$price</p>
+                <div>
+                    <div class='image'></div>
+                    <h3>$name</h3>
+                    <p>$description</p>
+                    <p>$$price</p>
+                </div>
             </li>";
         }
         ?>
