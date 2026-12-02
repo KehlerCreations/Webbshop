@@ -8,7 +8,7 @@ $gameDesc = "";
 $gamePrice = "";
 $gameIsOwned = false;
 
-if($_SERVER["REQUEST_METHOD"] == "GET") {
+//if($_SERVER["REQUEST_METHOD"] == "GET") {
     $gameId = $_GET["game_id"];
     $sql = "SELECT name, description, price FROM games WHERE id='$gameId'";
     $result = $conn->query($sql);
@@ -16,7 +16,7 @@ if($_SERVER["REQUEST_METHOD"] == "GET") {
     $gameName = $data["name"];
     $gameDesc = $data["description"];
     $gamePrice = $data["price"];
-}
+//}
 
 ?>
 
