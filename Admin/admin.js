@@ -12,8 +12,6 @@ for(let i=0; i<removeButtons.length; i++) {
             body: JSON.stringify({
                 game_id: gameId
             })
-        }).then(response => response.json())
-        .then(data => {})
-        .catch(error => console.error(error));
+        }).catch(error => console.error(error));
     });
 }
