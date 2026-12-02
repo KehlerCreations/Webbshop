@@ -22,6 +22,12 @@ if($result->num_rows > 0) {
 }
 
 
+if($_SERVER["REQUEST_METHOD"] === "POST") {
+    $userId = $_SESSION["user_id"];
+    $sql = "INSERT INTO owned_games (user_id, game_id) VALUES ('$userId', '$gameId')";
+    $conn->query($sql);
+}
+
 ?>
 
 <!DOCTYPE html>
