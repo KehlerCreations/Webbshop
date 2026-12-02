@@ -6,13 +6,15 @@
     gap: 0px;
     justify-items: left;
 
-    & > li>div {
-        display: grid;
+    & > li {
         width: var(--game-width);
         aspect-ratio: 1;
-        
-        margin: 10px;
-        padding: 10px;
-        background-color: rgba(0, 0, 0, 0.186);
+
+        & > div {
+            display: grid;
+            background-color: rgba(0, 0, 0, 0.186);
+            margin: 10px;
+            padding: 10px;
+        }
     }
 }
