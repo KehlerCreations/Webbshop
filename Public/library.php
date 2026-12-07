@@ -11,8 +11,8 @@ $userId = $_SESSION["user_id"];
 //$sql = "SELECT game_id FROM owned_games WHERE user_id = $userId";
 //$ownedGameIds = $conn->query($sql);
 
-$sql = "SELECT * FROM games WHERE game_id IN (SELECT game_id FROM owned_games WHERE user_id = $userId)";
-$conn->query($sql);
+$sql = "SELECT * FROM games WHERE id IN (SELECT game_id FROM owned_games WHERE user_id = $userId)";
+$ownedGames = $conn->query($sql);
 
 ?>
 
@@ -27,8 +27,11 @@ $conn->query($sql);
 <body>
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
 
-    
-
+    <ul>
+        <?php while($row = $ownedGames->fetch_assoc()): ?>
+            <li><?php echo $row["name"]; ?></li>
+        <?php endwhile; ?>
+    </ul>
     
 </body>
 </html>
