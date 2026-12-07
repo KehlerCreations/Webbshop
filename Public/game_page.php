@@ -24,7 +24,7 @@ if($result->num_rows > 0) {
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
     $userId = $_SESSION["user_id"];
-    $sql = "SELECT user_id, game_id FROM owned_games WHERE user_id = '$userId' AND game_id = '$game_id'";
+    $sql = "SELECT id FROM owned_games WHERE user_id = '$userId' AND game_id = '$gameId'";
     $result = $conn->query($sql);
     if($result->num_rows === 0) {
         $sql = "INSERT INTO owned_games (user_id, game_id) VALUES ('$userId', '$gameId')";
