@@ -22,7 +22,7 @@ $ownedGames = $conn->query($sql);
 
     <ul>
         <?php while($row = $ownedGames->fetch_assoc()): ?>
-            <li><?php echo $row["id"]; ?></li>
+            <li><?php echo $row["game_id"]; ?></li>
         <?php endwhile; ?>
     </ul>
 
