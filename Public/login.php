@@ -21,6 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $data = $result->fetch_assoc();
 
         $_SESSION["logged_in"] = true;
+        $_SESSION["user_id"] = $data["id"];
         $_SESSION["username"] = $data["username"];
 
         if(isset($data["admin"]) && $data["admin"] == 1) $_SESSION["is_admin"] = true;
