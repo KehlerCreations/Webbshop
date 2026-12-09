@@ -51,7 +51,7 @@ function SaveThumbnail() : string {
         return "";
     }
 
-    if($size > 100 * 1024) {
+    if($size > 1024 * 1024) {
         echo "File is too large.";
         return "";
     }
