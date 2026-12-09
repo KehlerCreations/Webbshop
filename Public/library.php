@@ -8,9 +8,6 @@ $conn = mysqli_connect("127.0.0.1", "elliot", "skola1234*", "game_store");
 
 session_start();
 $userId = $_SESSION["user_id"];
-//$sql = "SELECT game_id FROM owned_games WHERE user_id = $userId";
-//$ownedGameIds = $conn->query($sql);
-
 $sql = "SELECT * FROM games WHERE id IN (SELECT game_id FROM owned_games WHERE user_id = $userId)";
 $ownedGames = $conn->query($sql);
 

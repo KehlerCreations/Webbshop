@@ -55,6 +55,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                 <input type="text" placeholder="Name" name="name">
                 <input type="text" placeholder="Description" name="description">
                 <input type="number" placeholder="Price" name="price" value="0.99">
+                <input type="image" name="thumbnail">
                 <button type="submit">CREATE GAME</button>
             </form>
         </div>
