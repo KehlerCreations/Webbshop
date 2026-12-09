@@ -56,7 +56,7 @@ function SaveThumbnail() : string {
         return "";
     }
 
-    $successfulMove = move_uploaded_file($tmpName, $targetFile);
+    $successfulMove = move_uploaded_file($tmpName, "uploads/");
     if(!$successfulMove) {
         echo $tmpName;
         echo $targetFile;
