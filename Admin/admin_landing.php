@@ -58,6 +58,8 @@ function SaveThumbnail() : string {
 
     $successfulMove = move_uploaded_file($tmpName, $targetFile);
     if(!$successfulMove) {
+        echo $tmpName;
+        echo $targetFile;
         echo "Failed to save image.";
         return "";
     }
