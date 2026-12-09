@@ -9,13 +9,59 @@ if(!isset($_SESSION["is_admin"]) || !$_SESSION["is_admin"]) {
     exit;
 }
 
-if($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST["name"];
-    $desc = $_POST["description"];
-    $price = $_POST["price"];
+SaveGameInDatabase();
 
-    if($name === "") exit;
-    $conn->query("INSERT INTO games (name, description, price) VALUES ('$name', '$desc', '$price')");
+function SaveGameInDatabase() {
+    global $conn;
+
+    if($_SERVER["REQUEST_METHOD"] == "POST") {
+        $name = $_POST["name"];
+        $desc = $_POST["description"];
+        $price = $_POST["price"];
+
+        $successfulThumbnail = SaveThumbnail();
+        if(!$successfulThumbnail) return;
+        if($name === "") return;
+        $conn->query("INSERT INTO games (name, description, price) VALUES ('$name', '$desc', '$price')");
+    }
+}
+
+
+function SaveThumbnail() : string {
+
+    $image = $_FILES["thumbnail"];
+    $name = $image["name"];
+    $tmpName = $image["tmp_name"];
+    $size = $image["size"];
+    $error = $image["error"];
+    $type = $image["type"];
+    $path = $image["full_path"];
+
+    $targetDir = "uploads/";
+    $targetFile = $targetDir . basename($name);
+    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+    if($error !== UPLOAD_ERR_OK) {
+        echo "File upload failed.";
+        return "";
+    }
+
+    $check = getimagesize($tmpName);
+    if($check == false) {
+        echo "Only images are allowed.";
+        return "";
+    }
+
+    if($size > 100 * 1024) {
+        echo "File is too large.";
+        return "";
+    }
+
+    $successfulMove = move_uploaded_file($tmpName, $targetFile);
+    if(!$successfulMove) {
+        echo "Failed to save image.";
+        return "";
+    }
+    return $targetFile;
 }
 
 ?>
@@ -51,7 +97,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
             </ul>
         </div>
         <div>
-            <form method="POST">
+            <form method="POST" enctype="multipart/form-data">
                 <input type="text" placeholder="Name" name="name">
                 <input type="text" placeholder="Description" name="description">
                 <input type="number" placeholder="Price" name="price" value="0.99">
