@@ -1,5 +1,8 @@
 <?php
 
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
 $conn = mysqli_connect("127.0.0.1", "elliot", "skola1234*", "game_store");
 
 session_start();
@@ -56,10 +59,8 @@ function SaveThumbnail() : string {
         return "";
     }
 
-    $successfulMove = move_uploaded_file($tmpName, "uploads/");
+    $successfulMove = move_uploaded_file($tmpName, $targetFile);
     if(!$successfulMove) {
-        echo $tmpName;
-        echo $targetFile;
         echo "Failed to save image.";
         return "";
     }
