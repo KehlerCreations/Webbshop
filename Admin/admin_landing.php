@@ -92,7 +92,7 @@ function SaveThumbnail() : string {
                     $name = $row["name"];
                     echo
                     "<li>
-                        <p>$id. $name</p>
+                        <p>$name</p>
                         <button class='remove-game' index='$id'>X</button>
                     </li>";
                 }
