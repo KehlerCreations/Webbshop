@@ -10,7 +10,7 @@ $gameIsOwned = false;
 $gameExists = false;
 
 $gameId = $_GET["game_id"];
-$sql = "SELECT name, description, price FROM games WHERE id='$gameId'";
+$sql = "SELECT * FROM games WHERE id='$gameId'";
 $result = $conn->query($sql);
 if($result->num_rows > 0) {
     $data = $result->fetch_assoc();

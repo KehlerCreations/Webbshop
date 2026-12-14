@@ -17,7 +17,7 @@ session_start();
 </head>
 <body>
     <?php include $_SERVER['DOCUMENT_ROOT']."/header.php"; ?>
-
+    
     <ul class="game-list">
         <?php
         $result = $conn->query("SELECT * FROM games");
@@ -26,10 +26,11 @@ session_start();
             $name = $row["name"];
             $desc = $row["description"];
             $price = $row["price"];
+            $thumbnailURL = $row["thumbnail_id"];
             echo
             "<li>
                 <a href='/Public/game_page.php?game_id=$gameId'>
-                    <div class='image'></div>
+                    <img src='$thumbnailURL' class='image'>
                     <h3>$name</h3>
                     <p>$description</p>
                     <p>$$price</p>

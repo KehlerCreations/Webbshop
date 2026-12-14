@@ -21,11 +21,11 @@ function SaveGameInDatabase() {
         $name = $_POST["name"];
         $desc = $_POST["description"];
         $price = $_POST["price"];
-
-        $successfulThumbnail = SaveThumbnail();
-        if(!$successfulThumbnail) return;
+    
+        $thumbnailURL = SaveThumbnail();
+        if($thumbnailURL === "") return;
         if($name === "") return;
-        $conn->query("INSERT INTO games (name, description, price) VALUES ('$name', '$desc', '$price')");
+        $conn->query("INSERT INTO games (name, description, price, thumbnail_url) VALUES ('$name', '$desc', '$price', '$thumbnailURL')");
     }
 }
 
