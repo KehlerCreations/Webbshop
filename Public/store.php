@@ -26,11 +26,11 @@ session_start();
             $name = $row["name"];
             $desc = $row["description"];
             $price = $row["price"];
-            $thumbnailURL = $row["thumbnail_id"];
+            $thumbnailURL = $row["thumbnail_url"];
             echo
             "<li>
                 <a href='/Public/game_page.php?game_id=$gameId'>
-                    <img src='$thumbnailURL' class='image'>
+                    <img src='/Admin/$thumbnailURL' class='image'>
                     <h3>$name</h3>
                     <p>$description</p>
                     <p>$$price</p>
