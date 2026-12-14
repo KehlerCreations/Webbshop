@@ -84,7 +84,7 @@ function SaveThumbnail() : string {
 
     <div class="split-view">
         <div>
-            <ul>
+            <ul class="game-list">
                 <?php
                 $result = $conn->query("SELECT * FROM games");
                 while($row = $result->fetch_assoc()) {
