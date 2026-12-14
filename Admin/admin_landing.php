@@ -93,7 +93,7 @@ function SaveThumbnail() : string {
                     echo
                     "<li>
                         <p>$name</p>
-                        <button class='remove-game' index='$id'>X</button>
+                        <button class='remove-game' index='$id'>×</button>
                     </li>";
                 }
                 ?>
@@ -101,10 +101,10 @@ function SaveThumbnail() : string {
         </div>
         <div>
             <form method="POST" enctype="multipart/form-data" class="new-game-form">
-                <input type="text" placeholder="Name" name="name">
+                <input type="text" placeholder="Name" name="name" required>
                 <input type="text" placeholder="Description" name="description">
-                <input type="number" placeholder="Price" name="price" value="0.99">
-                <input type="file" name="thumbnail">
+                <input type="number" placeholder="Price" name="price" value="0.99" required>
+                <input type="file" name="thumbnail" required>
                 <button type="submit">CREATE GAME</button>
             </form>
         </div>
