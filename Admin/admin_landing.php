@@ -40,7 +40,7 @@ function SaveThumbnail() : string {
     $type = $image["type"];
     $path = $image["full_path"];
 
-    $targetDir = "uploads/";
+    $targetDir = "/uploads//";
     $targetFile = $targetDir . basename($name);
     $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
     if($error !== UPLOAD_ERR_OK) {
@@ -49,7 +49,7 @@ function SaveThumbnail() : string {
     }
 
     $check = getimagesize($tmpName);
-    if($check == false) {
+    if(!$check) {
         echo "Only images are allowed.";
         return "";
     }

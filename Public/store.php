@@ -30,7 +30,7 @@ session_start();
             echo
             "<li>
                 <a href='/Public/game_page.php?game_id=$gameId'>
-                    <img src='/Admin/$thumbnailURL' class='image'>
+                    <img src='$thumbnailURL' class='image'>
                     <h3>$name</h3>
                     <p>$description</p>
                     <p>$$price</p>
