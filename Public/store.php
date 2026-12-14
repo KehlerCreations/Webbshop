@@ -28,12 +28,13 @@ session_start();
             $price = $row["price"];
             $thumbnailURL = $row["thumbnail_url"];
             echo
-            "<li>
-                <a href='/Public/game_page.php?game_id=$gameId'>
-                    <img src='$thumbnailURL' class='image'>
-                    <h3>$name</h3>
-                    <p>$description</p>
-                    <p>$$price</p>
+            "<li class='game-item'>
+                <a class='game-link' href='/Public/game_page.php?game_id=$gameId'>
+                    <img src='$thumbnailURL' class='game-thumbnail'>
+                    <div class='game-text-container'>
+                        <h3 class='game-name'>$name</h3>
+                        <p class='game-price'>$$price</p>
+                    </div>
                 </a>
             </li>";
         }
