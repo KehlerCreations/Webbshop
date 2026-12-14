@@ -40,7 +40,7 @@ function SaveThumbnail() : string {
     $type = $image["type"];
     $path = $image["full_path"];
 
-    $targetDir = "/uploads//";
+    $targetDir = "/uploads/";
     $targetFile = $targetDir . basename($name);
     $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
     if($error !== UPLOAD_ERR_OK) {
