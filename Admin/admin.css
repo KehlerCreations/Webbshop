@@ -7,6 +7,15 @@
 ul li {
     display: flex;
     gap: 10px;
+    align-items: center;
+
+    & button {
+        padding: 2px;
+        border: none;
+        border-radius: 7px;
+        width: 25px;
+        aspect-ratio: 1;
+    }
 }
 
 .new-game-form {
@@ -15,4 +24,15 @@ ul li {
     gap: 10px;
     width: 300px;
     justify-self: center;
+    justify-items: center;
+    & > input {
+        width: 80% !important;
+        font-size: 1.2rem;
+    }
+
+    & > button {
+        width: 180px;
+        padding: 10px;
+        font-size: 1.3rem;
+    }
 }

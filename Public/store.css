@@ -1,6 +1,6 @@
 
 .game-list {
-    --game-width: 300px;
+    --game-width: 400px;
     display: grid;
     grid-template-columns: repeat(auto-fill, var(--game-width));
     gap: 10px;
