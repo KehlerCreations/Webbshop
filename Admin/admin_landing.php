@@ -29,7 +29,6 @@ function SaveGameInDatabase() {
     }
 }
 
-
 function SaveThumbnail() : string {
 
     $image = $_FILES["thumbnail"];
@@ -40,7 +39,8 @@ function SaveThumbnail() : string {
     $type = $image["type"];
     $path = $image["full_path"];
 
-    $targetDir = "/uploads/";
+    $rootDir = $_SERVER['DOCUMENT_ROOT'];
+    $targetDir = "$rootDir/uploads/";
     $targetFile = $targetDir . basename($name);
     $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
     if($error !== UPLOAD_ERR_OK) {
