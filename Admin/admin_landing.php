@@ -64,7 +64,7 @@ function SaveThumbnail() : string {
         echo "Failed to save image.";
         return "";
     }
-    return $targetFile;
+    return "/uploads/" . basename($name);;
 }
 
 ?>
