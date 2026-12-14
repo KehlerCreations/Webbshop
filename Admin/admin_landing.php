@@ -100,7 +100,7 @@ function SaveThumbnail() : string {
             </ul>
         </div>
         <div>
-            <form method="POST" enctype="multipart/form-data">
+            <form method="POST" enctype="multipart/form-data" class="new-game-form">
                 <input type="text" placeholder="Name" name="name">
                 <input type="text" placeholder="Description" name="description">
                 <input type="number" placeholder="Price" name="price" value="0.99">
