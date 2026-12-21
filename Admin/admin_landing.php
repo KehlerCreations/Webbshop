@@ -32,39 +32,43 @@ function SaveGameInDatabase() {
 function SaveThumbnail() : string {
 
     $image = $_FILES["thumbnail"];
+    
     $name = $image["name"];
     $tmpName = $image["tmp_name"];
     $size = $image["size"];
     $error = $image["error"];
-    $type = $image["type"];
-    $path = $image["full_path"];
+
+    echo $name;
+    echo $tmpName;
+    echo $size;
+    echo $error;
 
     $rootDir = $_SERVER['DOCUMENT_ROOT'];
-    $targetDir = "$rootDir/uploads/";
-    $targetFile = $targetDir . basename($name);
-    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+    $targetDir = "$rootDir/uploads/"; // = "/var/www/html/uploads/"
     if($error !== UPLOAD_ERR_OK) {
         echo "File upload failed.";
         return "";
-    }
-
-    $check = getimagesize($tmpName);
-    if(!$check) {
-        echo "Only images are allowed.";
-        return "";
-    }
-
-    if($size > 1024 * 1024) {
-        echo "File is too large.";
-        return "";
-    }
-
+        }
+        
+        $check = getimagesize($tmpName);
+        if(!$check) {
+            echo "Only images are allowed.";
+            return "";
+        }
+            
+        if($size > 1024 * 1024) {
+            echo "File is too large.";
+            return "";
+        }
+                
+    $targetFile = $targetDir . basename($name); // = "/var/www/html/uploads/image.jpg"
     $successfulMove = move_uploaded_file($tmpName, $targetFile);
     if(!$successfulMove) {
         echo "Failed to save image.";
         return "";
     }
-    return "/uploads/" . basename($name);;
+
+    return "/uploads/" . basename($name);
 }
 
 ?>
