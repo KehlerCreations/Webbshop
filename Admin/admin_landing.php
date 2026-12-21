@@ -38,9 +38,9 @@ function SaveThumbnail() : string {
     $size = $image["size"];
     $error = $image["error"];
 
-    echo $name;
-    echo $tmpName;
-    echo $size;
+    echo $name."\n";
+    echo $tmpName."\n";
+    echo $size."\n";
     echo $error;
 
     $rootDir = $_SERVER['DOCUMENT_ROOT'];
