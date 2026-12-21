@@ -13,7 +13,7 @@
                     echo '<li><a href="/Public/register.php">Register</a></li>';
                 }
                 if(isset($_SESSION["is_admin"]) && $_SESSION["is_admin"]) {
-                    echo '<li><a href="/Admin/admin_landing.php">Admin</a></li>';
+                    echo '<li class="confidential"><a href="/Admin/admin_landing.php">Admin</a></li>';
                 }
             ?>
         </ul>

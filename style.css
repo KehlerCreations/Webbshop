@@ -60,5 +60,9 @@ header {
                 background-color: #ffffff0d;
             }
         }
+
+        & > *.confidential {
+            background-color: #ffe6000d;
+        }
     }
 }
